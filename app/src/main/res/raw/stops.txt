@@ -1,0 +1,6 @@
+Los Angeles International Airport,0.0,USA
+San Francisco International Airport,350.0,USA
+Seattle-Tacoma International Airport,700.0,USA
+Toronto Pearson International Airport,1500.0,Canada
+Chicago O'Hare International Airport,1800.0,USA
+John F Kennedy International Airport,3000.0,USA
