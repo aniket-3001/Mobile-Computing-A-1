@@ -69,14 +69,9 @@ fun MainContent(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val stations = remember { loadStops(context).toMutableStateList() }
 
-    // distanceUnit = true => showing Km, false => Miles
-    var distanceUnit by remember { mutableStateOf(true) }
-
-    // track which stations are reached
-    val reachedStations = remember { mutableStateListOf<Int>() }
-
-    // track distance covered
-    var distanceCovered by remember { mutableDoubleStateOf(0.0) }
+    var distanceUnit by remember { mutableStateOf(true) } // distanceUnit = true => showing Km, false => Miles
+    val reachedStations = remember { mutableStateListOf<Int>() } // track which stations are reached
+    var distanceCovered by remember { mutableDoubleStateOf(0.0) } // track distance covered
 
     // total distance is the maximum dist among all stops
     val totalDistance by remember {
@@ -105,8 +100,8 @@ fun MainContent(modifier: Modifier = Modifier) {
         // "Reached" button
         Button(
             onClick = {
-                // mark the next unreached stop as reached
-                val unreachedIndex = stations.indexOfFirst { !it.hasReached }
+                val unreachedIndex = stations.indexOfFirst { !it.hasReached } // mark the next unreached stop as reached
+
                 if (unreachedIndex != -1) {
                     stations[unreachedIndex].hasReached = true
                     reachedStations.add(unreachedIndex)
@@ -377,8 +372,7 @@ fun MainUI(
                 }
             }
 
-            // Show either a basic Column or a LazyColumn,
-            // depending on number of stops
+            // Show basic column or lazy column based on number of stops
             if (stops.size > 3) {
                 StopListLazy(
                     distanceUnit = distanceUnit,

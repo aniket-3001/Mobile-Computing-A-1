@@ -1,6 +1,20 @@
 Los Angeles International Airport,0.0,USA
 San Francisco International Airport,350.0,USA
 Seattle-Tacoma International Airport,700.0,USA
+Denver International Airport,1050.0,USA
+Dallas/Fort Worth International Airport,1250.0,USA
 Toronto Pearson International Airport,1500.0,Canada
+Hartsfield-Jackson Atlanta International Airport,1600.0,USA
 Chicago O'Hare International Airport,1800.0,USA
+Miami International Airport,2200.0,USA
 John F Kennedy International Airport,3000.0,USA
+Mexico City International Airport,3300.0,Mexico
+London Heathrow Airport,5500.0,UK
+Frankfurt Airport,6000.0,Germany
+Paris Charles de Gaulle Airport,6100.0,France
+Dubai International Airport,8300.0,UAE
+Hong Kong International Airport,11200.0,China
+Tokyo Haneda Airport,11500.0,Japan
+Sydney Kingsford Smith Airport,12000.0,Australia
+Auckland International Airport,12500.0,New Zealand
+Singapore Changi Airport,13500.0,Singapore

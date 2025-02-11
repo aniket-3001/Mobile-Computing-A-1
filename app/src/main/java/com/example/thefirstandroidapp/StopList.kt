@@ -37,8 +37,8 @@ fun StopListBasic(
     ) {
         stops.forEachIndexed { index, stop ->
             val backgroundColor = if (index in reachedStations) Color.Red else Color.Green
-
             val nextStop = stops.getOrNull(index + 1)
+
             val visaText = if (nextStop != null) {
                 if (stop.country == nextStop.country) "✖" else "✔"
             } else {
@@ -124,6 +124,7 @@ fun StopListLazy(
             val backgroundColor = if (index in reachedStations) Color.Red else Color.Green
 
             val nextStop = stops.getOrNull(index + 1)
+
             val visaText = if (nextStop != null) {
                 if (stop.country == nextStop.country) "✖" else "✔"
             } else {
@@ -160,6 +161,7 @@ fun StopListLazy(
                         fontSize = 14.sp,
                         color = Color.Black
                     )
+
                     Text(
                         text = distanceText,
                         modifier = Modifier.weight(0.25f),
@@ -167,6 +169,7 @@ fun StopListLazy(
                         fontSize = 14.sp,
                         color = Color.Black
                     )
+
                     Text(
                         text = visaText,
                         modifier = Modifier.weight(0.25f),
@@ -174,6 +177,7 @@ fun StopListLazy(
                         fontSize = 14.sp,
                         color = Color.Black
                     )
+
                     Text(
                         text = timeText,
                         modifier = Modifier.weight(0.25f),

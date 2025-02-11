@@ -33,6 +33,7 @@ fun loadStops(context: Context): List<Stop> {
                     country = country
                 )
             }
+
             .toList()
     }
 }
