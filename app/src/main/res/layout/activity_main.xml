@@ -13,50 +13,56 @@
         android:id="@+id/topSection"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:baselineAligned="false"
         android:orientation="horizontal"
         android:background="#8095de"
         android:padding="10dp">
 
-        <!-- Total Card -->
+        <!-- Total Card with improved accessibility -->
         <LinearLayout
             android:id="@+id/cardTotal"
             android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@android:color/white"
-            android:padding="5dp"
+            android:layout_height="135dp"
             android:layout_margin="5dp"
-            android:gravity="center">
+            android:layout_weight="1"
+            android:background="@android:color/white"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="5dp"
+            android:focusable="true"
+            android:clickable="true">
+            <!-- Removed static contentDescription so that child text updates are announced -->
+
             <TextView
                 android:id="@+id/tvTotalLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Total"
-                android:textSize="20sp"
-                android:textColor="@android:color/darker_gray"
-                android:layout_marginTop="5dp"/>
+                android:layout_marginTop="5dp"
+                android:text="@string/total"
+                android:textColor="@android:color/black"
+                android:textSize="20sp" />
+
             <TextView
                 android:id="@+id/tvTotalValue"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="0.00"
-                android:textSize="28sp"
-                android:textStyle="bold"
+                android:layout_marginTop="5dp"
+                android:text="@string/_0_00"
                 android:textColor="@android:color/black"
-                android:layout_marginTop="5dp"/>
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
             <TextView
                 android:id="@+id/tvTotalUnit"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Km"
-                android:textSize="20sp"
-                android:textStyle="bold"
+                android:layout_marginTop="5dp"
+                android:text="@string/km"
                 android:textColor="@android:color/black"
-                android:layout_marginTop="5dp"/>
+                android:textSize="20sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Distance Covered and Distance Left Cards -->
         <LinearLayout
             android:id="@+id/cardDistances"
             android:layout_width="0dp"
@@ -79,15 +85,15 @@
                     android:id="@+id/tvCoveredLabel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Distance Covered"
+                    android:text="@string/distance_covered"
                     android:textSize="13sp"
                     android:textStyle="bold"
-                    android:textColor="@android:color/darker_gray"/>
+                    android:textColor="@android:color/black"/>
                 <TextView
                     android:id="@+id/tvDistanceCovered"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="0.00 Km"
+                    android:text="@string/_0_00_km"
                     android:textSize="20sp"
                     android:textStyle="bold"
                     android:textColor="@android:color/black"
@@ -106,15 +112,15 @@
                     android:id="@+id/tvLeftLabel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Distance Left"
+                    android:text="@string/distance_left"
                     android:textSize="13sp"
                     android:textStyle="bold"
-                    android:textColor="@android:color/darker_gray"/>
+                    android:textColor="@android:color/black"/>
                 <TextView
                     android:id="@+id/tvDistanceLeft"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="0.00 Km"
+                    android:text="@string/_0_00_km"
                     android:textSize="20sp"
                     android:textStyle="bold"
                     android:textColor="@android:color/black"
@@ -155,7 +161,7 @@
             android:layout_width="0dp"
             android:layout_weight="0.25"
             android:layout_height="wrap_content"
-            android:text="Airports"
+            android:text="@string/airports"
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="@android:color/black"
@@ -165,7 +171,7 @@
             android:layout_width="0dp"
             android:layout_weight="0.25"
             android:layout_height="wrap_content"
-            android:text="Distance"
+            android:text="@string/distance"
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="@android:color/black"
@@ -175,7 +181,7 @@
             android:layout_width="0dp"
             android:layout_weight="0.25"
             android:layout_height="wrap_content"
-            android:text="Visa"
+            android:text="@string/visa"
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="@android:color/black"
@@ -185,21 +191,24 @@
             android:layout_width="0dp"
             android:layout_weight="0.25"
             android:layout_height="wrap_content"
-            android:text="Time"
+            android:text="@string/time"
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="@android:color/black"
             android:gravity="end"/>
     </LinearLayout>
 
-    <!-- ListView for the Stops -->
+    <!-- ListView for the Stops (flexible height to avoid clipping list items) -->
     <ListView
         android:id="@+id/listViewStops"
         android:layout_width="match_parent"
-        android:layout_height="350dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:divider="@android:color/transparent"
         android:dividerHeight="8dp"
-        android:padding="4dp"/>
+        android:padding="4dp"
+        android:paddingBottom="20dp"
+        android:clipToPadding="false"/>
 
     <!-- Buttons: "Reached" and Unit Switch -->
     <LinearLayout
@@ -211,20 +220,21 @@
         android:padding="10dp">
         <Button
             android:id="@+id/btnReached"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Reached"
+            android:text="@string/reached"
             android:textSize="24sp"
             android:textStyle="bold"
             android:textColor="@android:color/black"
             android:background="#8095de"
             android:padding="10dp"
-            android:layout_marginBottom="5dp"/>
+            android:layout_marginBottom="5dp"
+            android:layout_gravity="center"/>
         <Button
             android:id="@+id/btnSwitch"
             android:layout_width="180dp"
-            android:layout_height="48dp"
-            android:text="Km"
+            android:layout_height="56dp"
+            android:text="@string/km"
             android:textSize="20sp"
             android:textStyle="bold"
             android:textColor="@android:color/black"

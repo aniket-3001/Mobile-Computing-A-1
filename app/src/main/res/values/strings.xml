@@ -5,4 +5,13 @@
     <string name="_0_00">0.00</string>
     <string name="visa">Visa</string>
     <string name="time">Time</string>
+    <string name="airport_name">Airport Name</string>
+    <string name="distance">Distance</string>
+    <string name="reached">Reached</string>
+    <string name="km">Km</string>
+    <string name="airports">Airports</string>
+    <string name="_0_00_km">0.00 Km</string>
+    <string name="distance_left">Distance Left</string>
+    <string name="distance_covered">Distance Covered</string>
+    <string name="total_distance_card_displaying_total_distance_as_0_00_km">Total Distance Card, displaying total distance as 0.00 km</string>
 </resources>
