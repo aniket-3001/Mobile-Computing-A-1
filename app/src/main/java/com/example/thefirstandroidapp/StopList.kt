@@ -36,7 +36,7 @@ fun StopListBasic(
             .height(350.dp)
     ) {
         stops.forEachIndexed { index, stop ->
-            val backgroundColor = if (index in reachedStations) Color.Red else Color.Green
+            val backgroundColor = if (index in reachedStations) Color.Green else Color(0xFF90EE90)
             val nextStop = stops.getOrNull(index + 1)
 
             val visaText = if (nextStop != null) {
@@ -121,8 +121,7 @@ fun StopListLazy(
             .height(350.dp)
     ) {
         itemsIndexed(stops) { index, stop ->
-            val backgroundColor = if (index in reachedStations) Color.Red else Color.Green
-
+            val backgroundColor = if (index in reachedStations) Color.Green else Color(0xFF90EE90)
             val nextStop = stops.getOrNull(index + 1)
 
             val visaText = if (nextStop != null) {

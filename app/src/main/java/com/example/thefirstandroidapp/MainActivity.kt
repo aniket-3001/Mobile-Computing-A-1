@@ -113,6 +113,7 @@ fun MainContent(modifier: Modifier = Modifier) {
                     } else 0f
                 }
             },
+
             modifier = Modifier
                 .padding(vertical = 5.dp, horizontal = 10.dp)
                 .width(380.dp),
