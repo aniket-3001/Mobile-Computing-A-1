@@ -31,7 +31,6 @@
             android:padding="5dp"
             android:focusable="true"
             android:clickable="true">
-            <!-- Removed static contentDescription so that child text updates are announced -->
 
             <TextView
                 android:id="@+id/tvTotalLabel"

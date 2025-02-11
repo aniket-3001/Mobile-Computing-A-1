@@ -1,4 +1,3 @@
-// File: StopAdapter.kt
 package com.example.thefirstandroidapp
 
 import android.content.Context
@@ -8,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
+import java.util.Locale
 
 class StopAdapter(
     private val context: Context,
@@ -32,40 +32,39 @@ class StopAdapter(
         val tvVisa = view.findViewById<TextView>(R.id.tvVisa)
         val tvTime = view.findViewById<TextView>(R.id.tvTime)
 
-        // Get the current Stop item
-        val stop = stops[position]
+        val stop = stops[position] // get the current Stop item
 
-        // Set the airport name
-        tvAirportName.text = stop.name
+        tvAirportName.text = stop.name // set the airport name
 
-        // Format the distance to two decimals based on the unit
         val distanceText = if (distanceUnit) {
-            String.format("%.2f", stop.dist)
+            String.format(Locale.getDefault(), "%.2f", stop.dist)
         } else {
-            String.format("%.2f", stop.dist * 0.621371)
+            String.format(Locale.getDefault(), "%.2f", stop.dist * 0.621371)
         }
+
         tvDistance.text = distanceText
 
-        // Determine visa indicator: compare with next stop if available
         val nextStop = if (position < stops.size - 1) stops[position + 1] else null
+
         val visaText = if (nextStop != null) {
             if (stop.country == nextStop.country) "✖" else "✔"
         } else {
             "End"
         }
+
         tvVisa.text = visaText
 
-        // Calculate time to next stop (assuming a speed of 100 km/hr)
+        // Calculate time to next stop assuming a speed of 100 km/hr
         val timeText = if (nextStop != null) {
             val time = (nextStop.dist - stop.dist).coerceAtLeast(0.0) / 100.0
-            String.format("%.2f hrs", time)
+            String.format(Locale.getDefault(), "%.2f hrs", time)
         } else {
             "End"
         }
+
         tvTime.text = timeText
 
-        // Set background color: red if reached; otherwise, green.
-        view.setBackgroundColor(if (stop.hasReached) Color.RED else Color.GREEN)
+        view.setBackgroundColor(if (stop.hasReached) Color.GREEN else Color.parseColor("#90EE90"))
 
         return view
     }

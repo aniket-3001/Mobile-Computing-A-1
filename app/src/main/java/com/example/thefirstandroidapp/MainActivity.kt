@@ -1,4 +1,3 @@
-// File: MainActivity.kt
 package com.example.thefirstandroidapp
 
 import android.os.Bundle
@@ -7,9 +6,9 @@ import android.widget.ListView
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
-
     private lateinit var listViewStops: ListView
     private lateinit var btnReached: Button
     private lateinit var btnSwitch: Button
@@ -19,10 +18,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvDistanceLeft: TextView
     private lateinit var progressBar: ProgressBar
 
-    // true = Km; false = Miles
-    private var distanceUnit: Boolean = true
+    private var distanceUnit: Boolean = true // true for Km; false for Miles
 
-    // Track distance covered so far
     private var distanceCovered: Double = 0.0
 
     private lateinit var stops: MutableList<Stop>
@@ -43,15 +40,14 @@ class MainActivity : AppCompatActivity() {
         tvDistanceLeft = findViewById(R.id.tvDistanceLeft)
         progressBar = findViewById(R.id.progressBar)
 
-        // Load stops from the raw resource file
-        stops = StopsUtils.loadStops(this).toMutableList()
+        stops = StopsUtils.loadStops(this).toMutableList()  // load stops from the raw resource file
         totalDistance = stops.maxByOrNull { it.dist }?.dist ?: 0.0
 
         updateTotalUI()
         updateDistanceUI()
         updateProgressBar()
 
-        // Setup the adapter for the ListView
+        // Setting up the adapter for the ListView
         adapter = StopAdapter(this, stops, distanceUnit)
         listViewStops.adapter = adapter
 
@@ -80,33 +76,35 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateTotalUI() {
         val totalText = if (distanceUnit) {
-            String.format("%.2f", totalDistance)
+            String.format(Locale.getDefault(), "%.2f", totalDistance)
         } else {
-            String.format("%.2f", totalDistance * 0.621371)
+            String.format(Locale.getDefault(), "%.2f", totalDistance * 0.621371)
         }
+
         tvTotalValue.text = totalText
         tvTotalUnit.text = if (distanceUnit) "Km" else "Miles"
     }
 
     private fun updateDistanceUI() {
         val coveredText = if (distanceUnit) {
-            String.format("%.2f Km", distanceCovered)
+            String.format(Locale.getDefault(), "%.2f Km", distanceCovered)
         } else {
-            String.format("%.2f Miles", distanceCovered * 0.621371)
+            String.format(Locale.getDefault(), "%.2f Miles", distanceCovered * 0.621371)
         }
+
         tvDistanceCovered.text = coveredText
 
         val left = (totalDistance - distanceCovered).coerceAtLeast(0.0)
         val leftText = if (distanceUnit) {
-            String.format("%.2f Km", left)
+            String.format(Locale.getDefault(), "%.2f Km", left)
         } else {
-            String.format("%.2f Miles", left * 0.621371)
+            String.format(Locale.getDefault(), "%.2f Miles", left * 0.621371)
         }
+
         tvDistanceLeft.text = leftText
     }
 
     private fun updateProgressBar() {
-        // Set progress bar percentage (max is 100)
         val progressPercent = if (totalDistance > 0) (distanceCovered / totalDistance * 100).toInt() else 0
         progressBar.progress = progressPercent
     }

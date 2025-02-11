@@ -1,4 +1,3 @@
-// File: Stop.kt
 package com.example.thefirstandroidapp
 
 data class Stop(
