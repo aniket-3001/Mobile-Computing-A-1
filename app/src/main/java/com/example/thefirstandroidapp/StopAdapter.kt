@@ -1,75 +1,72 @@
+// File: StopAdapter.kt
 package com.example.thefirstandroidapp
 
+import android.content.Context
 import android.graphics.Color
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
-import androidx.recyclerview.widget.RecyclerView
-import com.example.thefirstandroidapp.databinding.ListItemStopBinding
-import java.math.BigDecimal
-import java.math.RoundingMode
+import android.widget.BaseAdapter
+import android.widget.TextView
 
 class StopAdapter(
-    private val stops: List<Stop>,
-    private val isKmMode: () -> Boolean  // pass a lambda that returns whether we are in Km or not
-) : RecyclerView.Adapter<StopAdapter.StopViewHolder>() {
+    private val context: Context,
+    private var stops: List<Stop>,
+    var distanceUnit: Boolean  // true for Km; false for Miles
+) : BaseAdapter() {
 
-    companion object {
-        private const val SPEED_KM_PER_HOUR = 100.0
-    }
+    override fun getCount(): Int = stops.size
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): StopViewHolder {
-        val inflater = LayoutInflater.from(parent.context)
-        val binding = ListItemStopBinding.inflate(inflater, parent, false)
-        return StopViewHolder(binding)
-    }
+    override fun getItem(position: Int): Any = stops[position]
 
-    override fun onBindViewHolder(holder: StopViewHolder, position: Int) {
+    override fun getItemId(position: Int): Long = position.toLong()
+
+    override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
+        // Inflate the list_item_stop.xml layout
+        val view: View = convertView ?: LayoutInflater.from(context)
+            .inflate(R.layout.list_item_stop, parent, false)
+
+        // Get references to the TextViews from the XML
+        val tvAirportName = view.findViewById<TextView>(R.id.tvAirportName)
+        val tvDistance = view.findViewById<TextView>(R.id.tvDistance)
+        val tvVisa = view.findViewById<TextView>(R.id.tvVisa)
+        val tvTime = view.findViewById<TextView>(R.id.tvTime)
+
+        // Get the current Stop item
         val stop = stops[position]
-        val nextStop = stops.getOrNull(position + 1)
 
-        // background color
-        if (stop.hasReached) {
-            holder.binding.itemContainer.setBackgroundColor(Color.RED)
+        // Set the airport name
+        tvAirportName.text = stop.name
+
+        // Format the distance to two decimals based on the unit
+        val distanceText = if (distanceUnit) {
+            String.format("%.2f", stop.dist)
         } else {
-            holder.binding.itemContainer.setBackgroundColor(Color.GREEN)
+            String.format("%.2f", stop.dist * 0.621371)
         }
+        tvDistance.text = distanceText
 
-        // airport name
-        holder.binding.tvAirport.text = stop.name
-
-        // distance (km or miles)
-        val distanceText = if (isKmMode()) {
-            // show 2 decimals
-            val kmVal = BigDecimal(stop.dist).setScale(2, RoundingMode.HALF_EVEN)
-            kmVal.toString()
-        } else {
-            val miles = stop.dist * 0.621371
-            val miVal = BigDecimal(miles).setScale(2, RoundingMode.HALF_EVEN)
-            miVal.toString()
-        }
-        holder.binding.tvDistance.text = distanceText
-
-        // visa
+        // Determine visa indicator: compare with next stop if available
+        val nextStop = if (position < stops.size - 1) stops[position + 1] else null
         val visaText = if (nextStop != null) {
             if (stop.country == nextStop.country) "✖" else "✔"
         } else {
             "End"
         }
-        holder.binding.tvVisa.text = visaText
+        tvVisa.text = visaText
 
-        // time to next
+        // Calculate time to next stop (assuming a speed of 100 km/hr)
         val timeText = if (nextStop != null) {
-            val diff = (nextStop.dist - stop.dist).coerceAtLeast(0.0)
-            val hours = diff / SPEED_KM_PER_HOUR
-            val hrVal = BigDecimal(hours).setScale(2, RoundingMode.HALF_EVEN)
-            "$hrVal hrs"
+            val time = (nextStop.dist - stop.dist).coerceAtLeast(0.0) / 100.0
+            String.format("%.2f hrs", time)
         } else {
             "End"
         }
-        holder.binding.tvTime.text = timeText
+        tvTime.text = timeText
+
+        // Set background color: red if reached; otherwise, green.
+        view.setBackgroundColor(if (stop.hasReached) Color.RED else Color.GREEN)
+
+        return view
     }
-
-    override fun getItemCount(): Int = stops.size
-
-    inner class StopViewHolder(val binding: ListItemStopBinding) : RecyclerView.ViewHolder(binding.root)
 }

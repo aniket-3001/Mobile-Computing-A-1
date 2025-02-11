@@ -1,4 +1,8 @@
 <resources>
     <string name="app_name">The First Android App</string>
     <string name="total">Total</string>
+    <string name="airport">Airport</string>
+    <string name="_0_00">0.00</string>
+    <string name="visa">Visa</string>
+    <string name="time">Time</string>
 </resources>

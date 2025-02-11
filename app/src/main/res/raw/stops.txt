@@ -1,0 +1,5 @@
+JFK International Airport,0,USA
+Heathrow Airport,5500,UK
+Charles de Gaulle Airport,5800,France
+Schiphol Airport,6000,Netherlands
+Dubai International Airport,7500,UAE

@@ -1,45 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/itemContainer"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:padding="8dp">
 
     <TextView
-        android:id="@+id/tvAirport"
+        android:id="@+id/tvAirportName"
         android:layout_width="0dp"
+        android:layout_weight="0.25"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
+        android:text="Airport Name"
         android:textSize="14sp"
-        android:textColor="@android:color/black" />
+        android:textColor="@android:color/black"
+        android:gravity="start"/>
 
     <TextView
         android:id="@+id/tvDistance"
         android:layout_width="0dp"
+        android:layout_weight="0.25"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:gravity="center"
+        android:text="Distance"
         android:textSize="14sp"
-        android:textColor="@android:color/black" />
+        android:textColor="@android:color/black"
+        android:gravity="center"/>
 
     <TextView
         android:id="@+id/tvVisa"
         android:layout_width="0dp"
+        android:layout_weight="0.25"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:gravity="center"
+        android:text="Visa"
         android:textSize="14sp"
-        android:textColor="@android:color/black" />
+        android:textColor="@android:color/black"
+        android:gravity="center"/>
 
     <TextView
         android:id="@+id/tvTime"
         android:layout_width="0dp"
+        android:layout_weight="0.25"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:gravity="end"
+        android:text="Time"
         android:textSize="14sp"
-        android:textColor="@android:color/black" />
-
+        android:textColor="@android:color/black"
+        android:gravity="end"/>
 </LinearLayout>

@@ -1,253 +1,234 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/main_container"
+    android:id="@+id/main_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="#FFFFFF">
+    android:padding="10dp"
+    android:background="@android:color/white">
 
-    <!-- Top row: distance info -->
+    <!-- Top Section: Total and Distances -->
     <LinearLayout
-        android:id="@+id/topRowLayout"
+        android:id="@+id/topSection"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:baselineAligned="false"
         android:orientation="horizontal"
         android:background="#8095de"
-        android:padding="8dp">
+        android:padding="10dp">
 
-        <!-- Column for Total Distance -->
+        <!-- Total Card -->
         <LinearLayout
+            android:id="@+id/cardTotal"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:layout_height="wrap_content"
             android:orientation="vertical"
             android:background="@android:color/white"
-            android:padding="8dp">
-
+            android:padding="5dp"
+            android:layout_margin="5dp"
+            android:gravity="center">
             <TextView
-                android:id="@+id/textTotalLabel"
+                android:id="@+id/tvTotalLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/total"
+                android:text="Total"
+                android:textSize="20sp"
                 android:textColor="@android:color/darker_gray"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
+                android:layout_marginTop="5dp"/>
             <TextView
-                android:id="@+id/textTotalValue"
+                android:id="@+id/tvTotalValue"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="0.00"
-                android:textColor="@android:color/black"
-                android:textSize="24sp"
+                android:textSize="28sp"
                 android:textStyle="bold"
-                android:layout_marginTop="4dp"/>
-
+                android:textColor="@android:color/black"
+                android:layout_marginTop="5dp"/>
             <TextView
-                android:id="@+id/textTotalUnit"
+                android:id="@+id/tvTotalUnit"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Km"
-                android:textColor="@android:color/black"
-                android:textSize="18sp"
+                android:textSize="20sp"
                 android:textStyle="bold"
-                android:layout_marginTop="4dp" />
+                android:textColor="@android:color/black"
+                android:layout_marginTop="5dp"/>
         </LinearLayout>
 
-        <!-- Column for Covered/Left -->
+        <!-- Distance Covered and Distance Left Cards -->
         <LinearLayout
+            android:id="@+id/cardDistances"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="5dp"
+            android:layout_margin="5dp">
 
             <!-- Distance Covered -->
             <LinearLayout
+                android:id="@+id/cardCovered"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:orientation="vertical"
                 android:background="@android:color/white"
-                android:padding="8dp"
+                android:padding="5dp"
                 android:layout_marginBottom="8dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
+                <TextView
+                    android:id="@+id/tvCoveredLabel"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/textCoveredLabel"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Distance Covered"
-                        android:textColor="@android:color/darker_gray"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/textCoveredValue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="0.00 Km"
-                        android:textColor="@android:color/black"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
+                    android:text="Distance Covered"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/darker_gray"/>
+                <TextView
+                    android:id="@+id/tvDistanceCovered"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0.00 Km"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/black"
+                    android:layout_marginTop="5dp"/>
             </LinearLayout>
 
             <!-- Distance Left -->
             <LinearLayout
+                android:id="@+id/cardLeft"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:orientation="vertical"
                 android:background="@android:color/white"
-                android:padding="8dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
+                android:padding="5dp">
+                <TextView
+                    android:id="@+id/tvLeftLabel"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/textLeftLabel"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Distance Left"
-                        android:textColor="@android:color/darker_gray"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/textLeftValue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="0.00 Km"
-                        android:textColor="@android:color/black"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
+                    android:text="Distance Left"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/darker_gray"/>
+                <TextView
+                    android:id="@+id/tvDistanceLeft"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0.00 Km"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/black"
+                    android:layout_marginTop="5dp"/>
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Progress Bar row -->
+    <!-- Progress Bar Row -->
     <LinearLayout
-        android:id="@+id/progressContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:orientation="horizontal"
         android:background="#8095de"
-        android:padding="8dp">
-
+        android:padding="10dp">
         <ProgressBar
             android:id="@+id/progressBar"
             style="?android:attr/progressBarStyleHorizontal"
-            android:layout_width="match_parent"
-            android:layout_height="24dp"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="20dp"
             android:progress="0"
             android:max="100"
-            android:progressDrawable="@android:drawable/progress_horizontal"
-            android:indeterminateOnly="false" />
+            android:progressTint="@android:color/holo_red_light"
+            android:backgroundTint="@android:color/holo_green_light"/>
     </LinearLayout>
 
-    <!-- Buttons -->
+    <!-- Header for the Stops List -->
     <LinearLayout
+        android:id="@+id/headerList"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:layout_marginTop="8dp">
-
-        <Button
-            android:id="@+id/btnReached"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Reached"
-            android:textStyle="bold"
-            android:textSize="18sp"/>
-
-        <Button
-            android:id="@+id/btnSwitchUnit"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Km"
-            android:textStyle="bold"
-            android:textSize="18sp"
-            android:layout_marginStart="8dp"/>
-    </LinearLayout>
-
-    <!-- Header row for the stops (Airports, Distance, Visa, Time) -->
-    <LinearLayout
-        android:id="@+id/headerRow"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginTop="8dp"
         android:orientation="horizontal"
         android:padding="8dp"
-        android:background="@android:color/darker_gray"
-        android:visibility="gone">
-
+        android:background="@android:color/darker_gray">
         <TextView
-            android:id="@+id/headerAirports"
+            android:id="@+id/tvHeaderAirport"
             android:layout_width="0dp"
+            android:layout_weight="0.25"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:text="Airports"
-            android:textStyle="bold"
             android:textSize="16sp"
-            android:textColor="@android:color/black"/>
-
+            android:textStyle="bold"
+            android:textColor="@android:color/black"
+            android:gravity="start"/>
         <TextView
-            android:id="@+id/headerDistance"
+            android:id="@+id/tvHeaderDistance"
             android:layout_width="0dp"
+            android:layout_weight="0.25"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:text="Distance"
-            android:textStyle="bold"
             android:textSize="16sp"
-            android:gravity="center"
-            android:textColor="@android:color/black"/>
-
+            android:textStyle="bold"
+            android:textColor="@android:color/black"
+            android:gravity="center"/>
         <TextView
-            android:id="@+id/headerVisa"
+            android:id="@+id/tvHeaderVisa"
             android:layout_width="0dp"
+            android:layout_weight="0.25"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:text="Visa"
-            android:textStyle="bold"
             android:textSize="16sp"
-            android:gravity="center"
-            android:textColor="@android:color/black"/>
-
+            android:textStyle="bold"
+            android:textColor="@android:color/black"
+            android:gravity="center"/>
         <TextView
-            android:id="@+id/headerTime"
+            android:id="@+id/tvHeaderTime"
             android:layout_width="0dp"
+            android:layout_weight="0.25"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:text="Time"
-            android:textStyle="bold"
             android:textSize="16sp"
-            android:gravity="end"
-            android:textColor="@android:color/black"/>
+            android:textStyle="bold"
+            android:textColor="@android:color/black"
+            android:gravity="end"/>
     </LinearLayout>
 
-    <!-- RecyclerView for >3 stops -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerStops"
+    <!-- ListView for the Stops -->
+    <ListView
+        android:id="@+id/listViewStops"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        android:layout_marginTop="4dp"/>
+        android:layout_height="350dp"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="8dp"
+        android:padding="4dp"/>
 
-    <!-- LinearLayout container for <=3 stops (traditional approach) -->
+    <!-- Buttons: "Reached" and Unit Switch -->
     <LinearLayout
-        android:id="@+id/containerSmallList"
+        android:id="@+id/buttonContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:visibility="gone"
-        android:layout_marginTop="4dp"/>
+        android:gravity="center"
+        android:padding="10dp">
+        <Button
+            android:id="@+id/btnReached"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Reached"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/black"
+            android:background="#8095de"
+            android:padding="10dp"
+            android:layout_marginBottom="5dp"/>
+        <Button
+            android:id="@+id/btnSwitch"
+            android:layout_width="180dp"
+            android:layout_height="48dp"
+            android:text="Km"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/black"
+            android:background="#8095de"/>
+    </LinearLayout>
 
 </LinearLayout>
