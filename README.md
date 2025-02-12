@@ -8,7 +8,7 @@ The **Flight Journey Tracker** app helps users monitor their flight journey with
 - **List of stops** with airport names, visa requirement indicators, and estimated travel time to the next stop
 - **Progress bar** showing overall journey progress
 
-This version of the app uses traditional XML layouts and Kotlin for the implementation.
+This version of the app uses traditional XML layouts and Kotlin for the implementation, and now leverages **RecyclerView** for efficient, lazy-loaded stop listing.
 
 ## Features
 
@@ -19,14 +19,15 @@ This version of the app uses traditional XML layouts and Kotlin for the implemen
   A toggle button allows switching between kilometers and miles. All relevant measurements update accordingly.
   
 - **Stop List with Details**:  
-  A ListView presents each stop (loaded from a text resource) along with:
+  A **RecyclerView** presents each stop (loaded from a text resource) along with:
   - **Airport name**
   - **Distance** (converted as needed)
   - **Visa requirement indicator** (a checkmark for transit visa need based on country differences)
   - **Time to next stop** (calculated assuming a fixed speed)
+  - Efficient lazy loading ensures smooth performance even with a long list of stops.
   
 - **Progress Updates**:  
-  - A **"Reached" button** marks the next unreached stop as reached.
+  - A **"ADVANCE" button** marks the next unreached stop as reached.
   - A **progress bar** visually indicates the percentage of the journey completed.
 
 - **Resource Loading**:  
@@ -40,7 +41,7 @@ This version of the app uses traditional XML layouts and Kotlin for the implemen
     - The top section with total distance and individual distance cards
     - The progress bar row
     - A header for the stops list
-    - A ListView for displaying stop details
+    - A **RecyclerView** for displaying stop details
     - Buttons for marking stops as reached and toggling distance units
   - **`list_item_stop.xml`**:  
     Defines the layout for each item in the stops list, showing airport name, distance, visa requirement, and time to next stop.
@@ -55,11 +56,12 @@ This version of the app uses traditional XML layouts and Kotlin for the implemen
 
 - **Custom Adapter**:
   - **`StopAdapter.kt`**:  
-    A custom adapter that:
-    - Inflates the `list_item_stop.xml` layout for each stop
-    - Handles distance conversion based on the selected unit (km or miles)
-    - Determines the visa requirement by comparing the country of the current stop with the next stop
-    - Calculates the estimated time to the next stop (assuming a speed of 100 km/hr)
+    A custom **RecyclerView adapter** that:
+    - Inflates the `list_item_stop.xml` layout for each stop using the ViewHolder pattern for efficiency.
+    - Handles distance conversion based on the selected unit (km or miles).
+    - Determines the visa requirement by comparing the country of the current stop with the next stop.
+    - Calculates the estimated time to the next stop (assuming a speed of 100 km/hr).
+    - Utilizes lazy loading to efficiently handle large lists of stops.
 
 - **Main Activity**:
   - **`MainActivity.kt`**:  
@@ -67,6 +69,7 @@ This version of the app uses traditional XML layouts and Kotlin for the implemen
     - Loads the list of stops and computes the total distance.
     - Updates the UI (total distance, covered distance, distance left, and progress bar) dynamically as the user marks stops as reached.
     - Provides a unit toggle to switch between kilometers and miles, updating both the display and internal calculations.
+    - Sets up the **RecyclerView** with the custom `StopAdapter` to manage the stop list efficiently.
 
 ## How to Use the App
 
@@ -80,7 +83,7 @@ This version of the app uses traditional XML layouts and Kotlin for the implemen
    Use the **"Km/Miles"** button to toggle between kilometers and miles. All distance values (total, covered, and left) will update accordingly.
 
 3. **Viewing Stop Details**:  
-   Scroll through the ListView to see detailed information about each stop:
+   Scroll through the **RecyclerView** to see detailed information about each stop:
    - **Airport Name**
    - **Distance** (converted to the selected unit)
    - **Visa Requirement** (a check mark indicates the need for a transit visa if the country differs from the next stop)
@@ -97,8 +100,8 @@ This version of the app uses traditional XML layouts and Kotlin for the implemen
   - Deploy the app to your device or emulator.
 
 - **Branch Information**:  
-  This branch uses XML layouts and Kotlin. The Jetpack Compose version is available on a separate branch.
+  This branch uses XML layouts and Kotlin, with enhanced performance thanks to the integration of **RecyclerView** for lazy loading. The Jetpack Compose version is available on a separate branch.
 
 ## Conclusion
 
-The Flight Journey Tracker app (XML & Kotlin version) offers a simple and interactive way to track your travel progress. With features like dynamic unit conversion, real-time progress updates, and detailed stop information, it serves as a useful tool for anyone planning a journey with multiple stops.
+The Flight Journey Tracker app (XML & Kotlin version) offers a simple and interactive way to track your travel progress. With features like dynamic unit conversion, real-time progress updates, detailed stop information, and efficient lazy loading via **RecyclerView**, it serves as a useful tool for anyone planning a journey with multiple stops.
