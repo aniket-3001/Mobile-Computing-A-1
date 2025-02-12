@@ -198,18 +198,19 @@
     </LinearLayout>
 
     <!-- ListView for the Stops (flexible height to avoid clipping list items) -->
+
+    <!-- Buttons: "Reached" and Unit Switch -->
     <ListView
         android:id="@+id/listViewStops"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:clipToPadding="false"
         android:divider="@android:color/transparent"
         android:dividerHeight="8dp"
         android:padding="4dp"
-        android:paddingBottom="20dp"
-        android:clipToPadding="false"/>
+        android:paddingBottom="20dp" />
 
-    <!-- Buttons: "Reached" and Unit Switch -->
     <LinearLayout
         android:id="@+id/buttonContainer"
         android:layout_width="match_parent"
