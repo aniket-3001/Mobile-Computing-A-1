@@ -121,7 +121,7 @@ fun MainContent(modifier: Modifier = Modifier) {
             border = BorderStroke(width = 2.dp, color = Color(0xFF4D70E9))
         ) {
             Text(
-                text = "Reached",
+                text = "Advance",
                 color = Color.Black,
                 fontWeight = FontWeight.Bold,
                 fontSize = 24.sp
