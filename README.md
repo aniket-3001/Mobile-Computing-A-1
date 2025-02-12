@@ -74,7 +74,7 @@ This version of the app uses traditional XML layouts and Kotlin for the implemen
 ## How to Use the App
 
 1. **Marking Stops**:  
-   Tap the **"Reached"** button to mark the next stop in your journey as reached. The app will update:
+   Tap the **"Advance"** button to mark the next stop in your journey as reached. The app will update:
    - The distance covered
    - The progress bar
    - The background color of the stop (indicating its reached status)
