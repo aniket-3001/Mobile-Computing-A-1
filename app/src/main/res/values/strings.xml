@@ -14,4 +14,5 @@
     <string name="distance_left">Distance Left</string>
     <string name="distance_covered">Distance Covered</string>
     <string name="total_distance_card_displaying_total_distance_as_0_00_km">Total Distance Card, displaying total distance as 0.00 km</string>
+    <string name="advance">Advance</string>
 </resources>
