@@ -2,14 +2,15 @@ package com.example.thefirstandroidapp
 
 import android.os.Bundle
 import android.widget.Button
-import android.widget.ListView
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
-    private lateinit var listViewStops: ListView
+    private lateinit var recyclerViewStops: RecyclerView
     private lateinit var btnReached: Button
     private lateinit var btnSwitch: Button
     private lateinit var tvTotalValue: TextView
@@ -19,9 +20,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var progressBar: ProgressBar
 
     private var distanceUnit: Boolean = true // true for Km; false for Miles
-
     private var distanceCovered: Double = 0.0
-
     private lateinit var stops: MutableList<Stop>
     private var totalDistance: Double = 0.0
     private lateinit var adapter: StopAdapter
@@ -30,8 +29,8 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // Find views by ID
-        listViewStops = findViewById(R.id.listViewStops)
+        // Find views by ID.
+        recyclerViewStops = findViewById(R.id.recyclerViewStops)
         btnReached = findViewById(R.id.btnReached)
         btnSwitch = findViewById(R.id.btnSwitch)
         tvTotalValue = findViewById(R.id.tvTotalValue)
@@ -40,16 +39,18 @@ class MainActivity : AppCompatActivity() {
         tvDistanceLeft = findViewById(R.id.tvDistanceLeft)
         progressBar = findViewById(R.id.progressBar)
 
-        stops = StopsUtils.loadStops(this).toMutableList()  // load stops from the raw resource file
+        // Load stops from the raw resource file.
+        stops = StopsUtils.loadStops(this).toMutableList()
         totalDistance = stops.maxByOrNull { it.dist }?.dist ?: 0.0
 
         updateTotalUI()
         updateDistanceUI()
         updateProgressBar()
 
-        // Setting up the adapter for the ListView
+        // Set up the RecyclerView with a LinearLayoutManager and the custom adapter.
         adapter = StopAdapter(this, stops, distanceUnit)
-        listViewStops.adapter = adapter
+        recyclerViewStops.layoutManager = LinearLayoutManager(this)
+        recyclerViewStops.adapter = adapter
 
         // "Reached" button marks the next unreached stop as reached.
         btnReached.setOnClickListener {
@@ -80,7 +81,6 @@ class MainActivity : AppCompatActivity() {
         } else {
             String.format(Locale.getDefault(), "%.2f", totalDistance * 0.621371)
         }
-
         tvTotalValue.text = totalText
         tvTotalUnit.text = if (distanceUnit) "Km" else "Miles"
     }
@@ -91,7 +91,6 @@ class MainActivity : AppCompatActivity() {
         } else {
             String.format(Locale.getDefault(), "%.2f Miles", distanceCovered * 0.621371)
         }
-
         tvDistanceCovered.text = coveredText
 
         val left = (totalDistance - distanceCovered).coerceAtLeast(0.0)
@@ -100,7 +99,6 @@ class MainActivity : AppCompatActivity() {
         } else {
             String.format(Locale.getDefault(), "%.2f Miles", left * 0.621371)
         }
-
         tvDistanceLeft.text = leftText
     }
 

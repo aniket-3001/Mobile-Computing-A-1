@@ -18,7 +18,7 @@
         android:background="#8095de"
         android:padding="10dp">
 
-        <!-- Total Card with improved accessibility -->
+        <!-- Total Card -->
         <LinearLayout
             android:id="@+id/cardTotal"
             android:layout_width="0dp"
@@ -197,20 +197,17 @@
             android:gravity="end"/>
     </LinearLayout>
 
-    <!-- ListView for the Stops (flexible height to avoid clipping list items) -->
-
-    <!-- Buttons: "Reached" and Unit Switch -->
-    <ListView
-        android:id="@+id/listViewStops"
+    <!-- RecyclerView for the Stops -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewStops"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
-        android:divider="@android:color/transparent"
-        android:dividerHeight="8dp"
         android:padding="4dp"
-        android:paddingBottom="20dp" />
+        android:paddingBottom="20dp"/>
 
+    <!-- Buttons: "Reached" and Unit Switch -->
     <LinearLayout
         android:id="@+id/buttonContainer"
         android:layout_width="match_parent"
